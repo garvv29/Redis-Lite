@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.10)
+
+project(DSLibrary)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_executable(test
+    src/main.cpp
+    src/Database.cpp
+    src/Executor.cpp
+    src/Parser.cpp
+    src/Socket.cpp
+)
+
+target_include_directories(test PRIVATE
+    include
+)
+
+target_link_libraries(test
+    ws2_32
+)
