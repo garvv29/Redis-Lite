@@ -116,24 +116,85 @@ depend:
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named test
+# Target rules for targets named redis-server
 
 # Build rule for target.
-test: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 test
-.PHONY : test
+redis-server: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 redis-server
+.PHONY : redis-server
 
 # fast build rule for target.
-test/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\test.dir\build.make CMakeFiles/test.dir/build
-.PHONY : test/fast
+redis-server/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-server.dir\build.make CMakeFiles/redis-server.dir/build
+.PHONY : redis-server/fast
+
+#=============================================================================
+# Target rules for targets named redis-cli
+
+# Build rule for target.
+redis-cli: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 redis-cli
+.PHONY : redis-cli
+
+# fast build rule for target.
+redis-cli/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-cli.dir\build.make CMakeFiles/redis-cli.dir/build
+.PHONY : redis-cli/fast
+
+apps/client.obj: apps/client.cpp.obj
+.PHONY : apps/client.obj
+
+# target to build an object file
+apps/client.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-cli.dir\build.make CMakeFiles/redis-cli.dir/apps/client.cpp.obj
+.PHONY : apps/client.cpp.obj
+
+apps/client.i: apps/client.cpp.i
+.PHONY : apps/client.i
+
+# target to preprocess a source file
+apps/client.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-cli.dir\build.make CMakeFiles/redis-cli.dir/apps/client.cpp.i
+.PHONY : apps/client.cpp.i
+
+apps/client.s: apps/client.cpp.s
+.PHONY : apps/client.s
+
+# target to generate assembly for a file
+apps/client.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-cli.dir\build.make CMakeFiles/redis-cli.dir/apps/client.cpp.s
+.PHONY : apps/client.cpp.s
+
+apps/server.obj: apps/server.cpp.obj
+.PHONY : apps/server.obj
+
+# target to build an object file
+apps/server.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-server.dir\build.make CMakeFiles/redis-server.dir/apps/server.cpp.obj
+.PHONY : apps/server.cpp.obj
+
+apps/server.i: apps/server.cpp.i
+.PHONY : apps/server.i
+
+# target to preprocess a source file
+apps/server.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-server.dir\build.make CMakeFiles/redis-server.dir/apps/server.cpp.i
+.PHONY : apps/server.cpp.i
+
+apps/server.s: apps/server.cpp.s
+.PHONY : apps/server.s
+
+# target to generate assembly for a file
+apps/server.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-server.dir\build.make CMakeFiles/redis-server.dir/apps/server.cpp.s
+.PHONY : apps/server.cpp.s
 
 src/Database.obj: src/Database.cpp.obj
 .PHONY : src/Database.obj
 
 # target to build an object file
 src/Database.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\test.dir\build.make CMakeFiles/test.dir/src/Database.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-server.dir\build.make CMakeFiles/redis-server.dir/src/Database.cpp.obj
 .PHONY : src/Database.cpp.obj
 
 src/Database.i: src/Database.cpp.i
@@ -141,7 +202,7 @@ src/Database.i: src/Database.cpp.i
 
 # target to preprocess a source file
 src/Database.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\test.dir\build.make CMakeFiles/test.dir/src/Database.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-server.dir\build.make CMakeFiles/redis-server.dir/src/Database.cpp.i
 .PHONY : src/Database.cpp.i
 
 src/Database.s: src/Database.cpp.s
@@ -149,7 +210,7 @@ src/Database.s: src/Database.cpp.s
 
 # target to generate assembly for a file
 src/Database.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\test.dir\build.make CMakeFiles/test.dir/src/Database.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-server.dir\build.make CMakeFiles/redis-server.dir/src/Database.cpp.s
 .PHONY : src/Database.cpp.s
 
 src/Executor.obj: src/Executor.cpp.obj
@@ -157,7 +218,7 @@ src/Executor.obj: src/Executor.cpp.obj
 
 # target to build an object file
 src/Executor.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\test.dir\build.make CMakeFiles/test.dir/src/Executor.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-server.dir\build.make CMakeFiles/redis-server.dir/src/Executor.cpp.obj
 .PHONY : src/Executor.cpp.obj
 
 src/Executor.i: src/Executor.cpp.i
@@ -165,7 +226,7 @@ src/Executor.i: src/Executor.cpp.i
 
 # target to preprocess a source file
 src/Executor.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\test.dir\build.make CMakeFiles/test.dir/src/Executor.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-server.dir\build.make CMakeFiles/redis-server.dir/src/Executor.cpp.i
 .PHONY : src/Executor.cpp.i
 
 src/Executor.s: src/Executor.cpp.s
@@ -173,7 +234,7 @@ src/Executor.s: src/Executor.cpp.s
 
 # target to generate assembly for a file
 src/Executor.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\test.dir\build.make CMakeFiles/test.dir/src/Executor.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-server.dir\build.make CMakeFiles/redis-server.dir/src/Executor.cpp.s
 .PHONY : src/Executor.cpp.s
 
 src/Parser.obj: src/Parser.cpp.obj
@@ -181,7 +242,7 @@ src/Parser.obj: src/Parser.cpp.obj
 
 # target to build an object file
 src/Parser.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\test.dir\build.make CMakeFiles/test.dir/src/Parser.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-server.dir\build.make CMakeFiles/redis-server.dir/src/Parser.cpp.obj
 .PHONY : src/Parser.cpp.obj
 
 src/Parser.i: src/Parser.cpp.i
@@ -189,7 +250,7 @@ src/Parser.i: src/Parser.cpp.i
 
 # target to preprocess a source file
 src/Parser.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\test.dir\build.make CMakeFiles/test.dir/src/Parser.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-server.dir\build.make CMakeFiles/redis-server.dir/src/Parser.cpp.i
 .PHONY : src/Parser.cpp.i
 
 src/Parser.s: src/Parser.cpp.s
@@ -197,7 +258,7 @@ src/Parser.s: src/Parser.cpp.s
 
 # target to generate assembly for a file
 src/Parser.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\test.dir\build.make CMakeFiles/test.dir/src/Parser.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-server.dir\build.make CMakeFiles/redis-server.dir/src/Parser.cpp.s
 .PHONY : src/Parser.cpp.s
 
 src/Socket.obj: src/Socket.cpp.obj
@@ -205,7 +266,8 @@ src/Socket.obj: src/Socket.cpp.obj
 
 # target to build an object file
 src/Socket.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\test.dir\build.make CMakeFiles/test.dir/src/Socket.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-server.dir\build.make CMakeFiles/redis-server.dir/src/Socket.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-cli.dir\build.make CMakeFiles/redis-cli.dir/src/Socket.cpp.obj
 .PHONY : src/Socket.cpp.obj
 
 src/Socket.i: src/Socket.cpp.i
@@ -213,7 +275,8 @@ src/Socket.i: src/Socket.cpp.i
 
 # target to preprocess a source file
 src/Socket.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\test.dir\build.make CMakeFiles/test.dir/src/Socket.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-server.dir\build.make CMakeFiles/redis-server.dir/src/Socket.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-cli.dir\build.make CMakeFiles/redis-cli.dir/src/Socket.cpp.i
 .PHONY : src/Socket.cpp.i
 
 src/Socket.s: src/Socket.cpp.s
@@ -221,32 +284,9 @@ src/Socket.s: src/Socket.cpp.s
 
 # target to generate assembly for a file
 src/Socket.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\test.dir\build.make CMakeFiles/test.dir/src/Socket.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-server.dir\build.make CMakeFiles/redis-server.dir/src/Socket.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\redis-cli.dir\build.make CMakeFiles/redis-cli.dir/src/Socket.cpp.s
 .PHONY : src/Socket.cpp.s
-
-src/main.obj: src/main.cpp.obj
-.PHONY : src/main.obj
-
-# target to build an object file
-src/main.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\test.dir\build.make CMakeFiles/test.dir/src/main.cpp.obj
-.PHONY : src/main.cpp.obj
-
-src/main.i: src/main.cpp.i
-.PHONY : src/main.i
-
-# target to preprocess a source file
-src/main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\test.dir\build.make CMakeFiles/test.dir/src/main.cpp.i
-.PHONY : src/main.cpp.i
-
-src/main.s: src/main.cpp.s
-.PHONY : src/main.s
-
-# target to generate assembly for a file
-src/main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\test.dir\build.make CMakeFiles/test.dir/src/main.cpp.s
-.PHONY : src/main.cpp.s
 
 # Help Target
 help:
@@ -256,7 +296,14 @@ help:
 	@echo ... depend
 	@echo ... edit_cache
 	@echo ... rebuild_cache
-	@echo ... test
+	@echo ... redis-cli
+	@echo ... redis-server
+	@echo ... apps/client.obj
+	@echo ... apps/client.i
+	@echo ... apps/client.s
+	@echo ... apps/server.obj
+	@echo ... apps/server.i
+	@echo ... apps/server.s
 	@echo ... src/Database.obj
 	@echo ... src/Database.i
 	@echo ... src/Database.s
@@ -269,9 +316,6 @@ help:
 	@echo ... src/Socket.obj
 	@echo ... src/Socket.i
 	@echo ... src/Socket.s
-	@echo ... src/main.obj
-	@echo ... src/main.i
-	@echo ... src/main.s
 .PHONY : help
 
 

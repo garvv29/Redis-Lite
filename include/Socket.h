@@ -11,6 +11,7 @@
 class Socket{
     private:
     SOCKET sock;
+    explicit Socket(SOCKET existingsock);   
     public:
     Socket();
     ~Socket();

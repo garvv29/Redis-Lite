@@ -1,3 +1,4 @@
-C:/Users/garvc/Desktop/Redis Lite/build/CMakeFiles/test.dir
+C:/Users/garvc/Desktop/Redis Lite/build/CMakeFiles/redis-server.dir
+C:/Users/garvc/Desktop/Redis Lite/build/CMakeFiles/redis-cli.dir
 C:/Users/garvc/Desktop/Redis Lite/build/CMakeFiles/edit_cache.dir
 C:/Users/garvc/Desktop/Redis Lite/build/CMakeFiles/rebuild_cache.dir
