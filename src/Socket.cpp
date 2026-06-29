@@ -59,10 +59,10 @@ Socket Socket::accept(){
     SOCKET clientsocket = ::accept(sock,nullptr,nullptr);
     if(clientsocket==INVALID_SOCKET)
     {
-        std::cout<<"Accept Failed";
+        std::cout<<"Accept Failed"<<std::endl;
         return Socket();
     }
-    std::cout<<"Client Connected";
+    std::cout<<"Client Connected"<<std::endl;
     return(Socket(clientsocket));
 }
 
@@ -83,8 +83,8 @@ bool Socket::connect(const std::string& ip,int port)
     return true;
 }
 
-bool Socket::sendString(const std::string& msg){
-    int bytes = send(sock,msg.c_str(),msg.size(),0);
+bool Socket::sendString(const std::string& message){
+    int bytes = send(sock,message.c_str(),message.size(),0);
     if(bytes==SOCKET_ERROR)
     {
         std::cout<<"Send Failed"<<std::endl;
@@ -98,11 +98,17 @@ std::string Socket::recieve()
     char buffer[1024];
     int bytes = recv(sock,buffer,sizeof(buffer)-1,0);
     if(bytes<=0)return "";
-    buffer[bytes] = '\0';
+    buffer[bytes] ='\0';
     return std::string(buffer);
 }
 
+
+
 void Socket::close()
 {
-
+    if(sock==INVALID_SOCKET)
+    {
+        closesocket(sock);
+        sock=INVALID_SOCKET;
+    }
 }

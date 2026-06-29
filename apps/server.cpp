@@ -8,27 +8,31 @@
 using namespace std;
 int main()
 {
-    Socket socket;
-    if(socket.initialize()){
-        cout<<"WSA Initialized"<<endl;
-        if(socket.create())
-        {
-            cout<<"Socket Working"<<endl;
-            if(socket.bind(5000))
-            {
-                if(socket.listen())
-                {
-                    Socket client = socket.accept();
-                    while(true)
-                    {
-                        
-                    }
-                }
-                cout<<"TEST SUCESSFUL"<<endl;
-            }
-        }
+    Parser parser;
+    Executor executor;
+    Socket listener;
+
+listener.initialize();
+listener.create();
+listener.bind(5000);
+listener.listen();
+
+Socket client = listener.accept();
+
+while(true)
+{
+    std::string request = client.recieve();
+
+    if(request.empty())
+    {
+        std::cout << "Client disconnected\n";
+        break;
     }
-    else{
-        cout<<"failed";
-    }
+
+    Command cmd = parser.parse(request);
+
+    std::string response = executor.execute(cmd);
+
+    client.sendString(response);
+}
 }
